@@ -1,0 +1,19 @@
+{
+  "name": "OPEN LANGUAGE",
+  "short_name": "OPEN LANGUAGE",
+  "description": "Free and open source language learning. A Language Should Open Doors, Not Cost a Fortune.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f5f0",
+  "theme_color": "#106854",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "./7-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./8-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./8-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
