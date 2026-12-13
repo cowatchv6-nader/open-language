@@ -1,5 +1,5 @@
-const CACHE = 'open-language-v3';
-const ASSETS = ['./', './index.html', './1-app.js', './2-app.css', './6-icon.svg'];
+const CACHE = 'open-language-v4';
+const ASSETS = ['./', './index.html', './5-app.js', './6-app.css', './6-icon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
