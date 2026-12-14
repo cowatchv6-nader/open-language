@@ -4,9 +4,44 @@
    - bundle and stylesheet: network-first, cache fallback (a deploy is never pinned)
    - other same-origin assets: cache-first, network fill
 */
-const CACHE = 'open-language-v3'
+const CACHE = 'open-language-v5'
 
-const SHELL = ['./', './index.html', './manifest.webmanifest']
+const SHELL = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  // the entry bundle imports these; index.html does not name them, so the
+  // offline promise needs them listed here explicitly.
+  './chunk-vendor.js',
+  './chunk-content.js',
+  './chunk-course.js',
+  './chunk-talk.js',
+]
+
+/* recorded dialogue audio: real files, so they are precached like the shell.
+   offline is a promise, and it covers the audio too. */
+const AUDIO = [
+  './audio/d01.mp3',
+  './audio/d02.mp3',
+  './audio/d03.mp3',
+  './audio/d04.mp3',
+  './audio/d05.mp3',
+  './audio/d06.mp3',
+  './audio/d07.mp3',
+  './audio/d08.mp3',
+  './audio/d09.mp3',
+  './audio/d10.mp3',
+  './audio/d01.b64',
+  './audio/d02.b64',
+  './audio/d03.b64',
+  './audio/d04.b64',
+  './audio/d05.b64',
+  './audio/d06.b64',
+  './audio/d07.b64',
+  './audio/d08.b64',
+  './audio/d09.b64',
+  './audio/d10.b64',
+]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -21,6 +56,7 @@ self.addEventListener('install', (event) => {
         }
       }
       for (const url of SHELL) await put(url)
+      for (const url of AUDIO) await put(url)
       try {
         const res = await fetch('./index.html', { cache: 'no-store' })
         if (res && res.ok) {
