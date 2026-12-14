@@ -4,7 +4,7 @@
    - bundle and stylesheet: network-first, cache fallback (a deploy is never pinned)
    - other same-origin assets: cache-first, network fill
 */
-const CACHE = 'open-language-v6'
+const CACHE = 'open-language-v7'
 
 const SHELL = [
   './',
@@ -117,6 +117,8 @@ const AUDIO = [
   './audio/b2-r2.json',
   './audio/b2-s1.json',
   './audio/b2-s2.json',
+  './audio/a1-unit3-a.json',
+  './audio/a1-unit3-c.json',
 ]
 
 self.addEventListener('install', (event) => {
